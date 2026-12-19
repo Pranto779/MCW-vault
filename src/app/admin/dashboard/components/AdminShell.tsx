@@ -28,7 +28,7 @@ const navItems = [
   },
   {
     title: "All Products",
-    href: "/admin/dashboard/products",
+    href: "/admin/dashboard",
     icon: Package,
   },
   {

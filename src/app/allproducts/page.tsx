@@ -11,8 +11,6 @@ import {
   XCircle,
   Loader2,
   MessageCircle,
-  Minus,
-  Plus,
   RefreshCw,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -48,7 +46,6 @@ export default function AllProductsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [quantities, setQuantities] = useState<Record<string, number>>({});
 
   // Category directly from URL
   const selectedCategory = useSyncExternalStore(
@@ -143,7 +140,6 @@ export default function AllProductsPage() {
 
     window.history.pushState({}, "", url);
 
-    // Notify useSyncExternalStore
     window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
@@ -215,28 +211,6 @@ export default function AllProductsPage() {
     });
   }, [products, searchTerm, selectedCategory]);
 
-  // Quantity
-  const getQuantity = (product: Product) => {
-    return quantities[product._id] || 1;
-  };
-
-  const updateQuantity = (product: Product, value: number) => {
-    const stockInfo = getStockInfo(product.stock);
-
-    if (!stockInfo.available) return;
-
-    let quantity = Math.max(1, value);
-
-    if (stockInfo.numeric) {
-      quantity = Math.min(quantity, stockInfo.count);
-    }
-
-    setQuantities((previous) => ({
-      ...previous,
-      [product._id]: quantity,
-    }));
-  };
-
   // Telegram Order
   const handleBuy = (product: Product) => {
     const stockInfo = getStockInfo(product.stock);
@@ -246,23 +220,12 @@ export default function AllProductsPage() {
       return;
     }
 
-    const quantity = getQuantity(product);
-
-    if (stockInfo.numeric && quantity > stockInfo.count) {
-      toast.error("Selected quantity is not available");
-      return;
-    }
-
-    const totalPrice = product.price * quantity;
-
     const message =
-      "Hello! I want to purchase this product.\n\n" +
+      "Hello! I am interested in buying this product.\n\n" +
       "Product: " + product.name + "\n" +
       "Category: " + product.category + "\n" +
-      "Price: $" + product.price + "\n" +
-      "Quantity: " + quantity + "\n" +
-      "Total Price: $" + totalPrice + "\n\n" +
-      "Please provide the purchase details.";
+      "Price: $" + product.price + "\n\n" +
+      "Please provide more details.";
 
     const telegramUrl =
       "https://t.me/" +
@@ -297,8 +260,8 @@ export default function AllProductsPage() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[var(--site-text-4)]">
-            Explore our premium digital products. Choose your product,
-            select quantity and order directly through Telegram.
+            Explore our premium digital products. Choose your product
+            and order directly through Telegram.
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-[var(--site-text-4)]">
@@ -426,8 +389,6 @@ export default function AllProductsPage() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => {
               const stockInfo = getStockInfo(product.stock);
-              const quantity = getQuantity(product);
-              const totalPrice = product.price * quantity;
 
               return (
                 <div
@@ -483,7 +444,9 @@ export default function AllProductsPage() {
                     {/* Price + Stock */}
                     <div className="mt-2.5 flex items-center justify-between border-y border-[var(--site-border)] py-2.5">
                       <div>
-                        <p className="text-[10px] text-[var(--site-text-5)]">Price</p>
+                        <p className="text-[10px] text-[var(--site-text-5)]">
+                          Price
+                        </p>
 
                         <p className="mt-0.5 text-base font-bold text-[var(--site-accent)]">
                           ${product.price}
@@ -491,7 +454,9 @@ export default function AllProductsPage() {
                       </div>
 
                       <div className="text-right">
-                        <p className="text-[10px] text-[var(--site-text-5)]">Stock</p>
+                        <p className="text-[10px] text-[var(--site-text-5)]">
+                          Stock
+                        </p>
 
                         <p className="mt-0.5 text-xs font-semibold text-[var(--site-text-2)]">
                           {product.stock}
@@ -499,64 +464,15 @@ export default function AllProductsPage() {
                       </div>
                     </div>
 
-                    {/* Quantity */}
-                    <div className="mt-2.5">
-                      <div className="mb-1.5 flex items-center justify-between">
-                        <label className="text-[11px] font-semibold text-[var(--site-text-4)]">
-                          Quantity
-                        </label>
+                    {/* Total Price */}
+                    <div className="mt-2.5 flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-[var(--site-text-4)]">
+                        Total Price
+                      </span>
 
-                        <span className="text-[11px] text-[var(--site-text-5)]">
-                          Total: ${totalPrice}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center justify-between rounded-lg border border-[var(--site-border)] bg-[var(--site-bg)] p-1">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(product, quantity - 1)
-                          }
-                          disabled={!stockInfo.available || quantity <= 1}
-                          className="flex h-7 w-8 items-center justify-center rounded-md bg-[var(--site-hover)] text-[var(--site-text-3)] transition hover:bg-violet-500/20 disabled:opacity-30"
-                        >
-                          <Minus size={13} />
-                        </button>
-
-                        <input
-                          type="number"
-                          min={1}
-                          max={
-                            stockInfo.numeric
-                              ? stockInfo.count
-                              : undefined
-                          }
-                          value={quantity}
-                          disabled={!stockInfo.available}
-                          onChange={(e) =>
-                            updateQuantity(
-                              product,
-                              Number(e.target.value) || 1
-                            )
-                          }
-                          className="w-16 bg-transparent text-center text-xs font-bold text-[var(--site-text)] outline-none disabled:opacity-40"
-                        />
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(product, quantity + 1)
-                          }
-                          disabled={
-                            !stockInfo.available ||
-                            (stockInfo.numeric &&
-                              quantity >= stockInfo.count)
-                          }
-                          className="flex h-7 w-8 items-center justify-center rounded-md bg-[var(--site-hover)] text-[var(--site-text-3)] transition hover:bg-violet-500/20 disabled:opacity-30"
-                        >
-                          <Plus size={13} />
-                        </button>
-                      </div>
+                      <span className="text-sm font-bold text-[var(--site-accent)]">
+                        ${product.price}
+                      </span>
                     </div>
 
                     {/* Buy Button */}
