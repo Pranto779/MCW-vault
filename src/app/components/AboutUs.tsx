@@ -233,16 +233,6 @@ export default function AboutUs() {
                 <Send size={18} />
                 Telegram
               </a>
-
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#1ebc59]"
-              >
-                <MessageCircle size={18} />
-                WhatsApp
-              </a>
             </div>
           </div>
         </div>
