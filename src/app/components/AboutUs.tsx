@@ -49,7 +49,7 @@ export default function AboutUs() {
   )}`;
 
   return (
-    <section className="relative overflow-hidden bg-[#080b16] px-4 py-20 text-white sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-[var(--site-bg)] px-4 py-20 text-[var(--site-text)] sm:px-6 lg:px-8">
       {/* Background Effects */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-violet-600/10 blur-[120px]" />
       <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-indigo-600/10 blur-[120px]" />
@@ -57,19 +57,19 @@ export default function AboutUs() {
       <div className="relative mx-auto max-w-7xl">
         {/* About Heading */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-sm font-medium text-violet-400">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-sm font-medium text-[var(--site-accent)]">
             <Sparkles size={15} />
             About MCW Vault
           </div>
 
           <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">
             Your Trusted Place for
-            <span className="block bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[var(--site-accent)] to-[var(--site-accent-2)] bg-clip-text text-transparent">
               Digital Products
             </span>
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-gray-400 sm:text-base">
+          <p className="mt-6 text-sm leading-8 text-[var(--site-text-4)] sm:text-base">
             MCW Vault is an online platform where you can explore different
             digital product categories in one place. Our goal is to make
             product discovery simple and provide a convenient way to connect
@@ -78,20 +78,20 @@ export default function AboutUs() {
         </div>
 
         {/* Main About Card */}
-        <div className="grid items-center gap-10 rounded-3xl border border-white/10 bg-[#101525] p-6 shadow-2xl shadow-violet-950/10 md:grid-cols-2 md:p-10 lg:gap-16">
+        <div className="grid items-center gap-10 rounded-3xl border border-[var(--site-border)] bg-[var(--site-surface)] p-6 shadow-2xl shadow-violet-950/10 md:grid-cols-2 md:p-10 lg:gap-16">
           {/* Left Content */}
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-400">
+            <div className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--site-accent)]">
               <span className="h-1.5 w-8 rounded-full bg-violet-500" />
               WHO WE ARE
             </div>
 
             <h3 className="text-2xl font-bold leading-snug sm:text-3xl">
               Making Digital Shopping
-              <span className="text-violet-400"> Simple & Easy.</span>
+              <span className="text-[var(--site-accent)]"> Simple & Easy.</span>
             </h3>
 
-            <p className="mt-5 text-sm leading-8 text-gray-400">
+            <p className="mt-5 text-sm leading-8 text-[var(--site-text-4)]">
               We believe finding the right digital product should be easy.
               That&apos;s why MCW Vault brings multiple categories together in
               one platform, helping customers explore products and contact
@@ -108,9 +108,9 @@ export default function AboutUs() {
                 <div key={item} className="flex items-center gap-3">
                   <CheckCircle2
                     size={18}
-                    className="shrink-0 text-violet-400"
+                    className="shrink-0 text-[var(--site-accent)]"
                   />
-                  <span className="text-sm text-gray-300">{item}</span>
+                  <span className="text-sm text-[var(--site-text-3)]">{item}</span>
                 </div>
               ))}
             </div>
@@ -128,7 +128,7 @@ export default function AboutUs() {
           <div className="relative">
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-violet-600/30 to-indigo-600/10 blur-xl" />
 
-            <div className="relative overflow-hidden rounded-2xl border border-white/10">
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--site-border)]">
               <img
                 src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000"
                 alt="Team collaboration"
@@ -138,21 +138,21 @@ export default function AboutUs() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#080b16]/90 via-transparent to-transparent" />
 
               <div className="absolute bottom-6 left-6">
-                <p className="text-xl font-bold">MCW Vault</p>
+                <p className="text-xl font-bold text-white">MCW Vault</p>
                 <p className="mt-1 text-sm text-gray-300">
                   Explore. Connect. Shop.
                 </p>
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-violet-500/30 bg-[#171b2c] p-4 shadow-xl sm:-left-6">
+            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-violet-500/30 bg-[var(--site-surface-3)] p-4 shadow-xl sm:-left-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-violet-500/15 p-3 text-violet-400">
+                <div className="rounded-xl bg-violet-500/15 p-3 text-[var(--site-accent)]">
                   <ShieldCheck size={24} />
                 </div>
                 <div>
                   <p className="text-sm font-bold">Customer First</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-[var(--site-text-4)]">
                     Service & Support
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export default function AboutUs() {
         {/* Features */}
         <div className="mt-24">
           <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[3px] text-violet-400">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[3px] text-[var(--site-accent)]">
               Why Choose Us
             </p>
 
@@ -172,7 +172,7 @@ export default function AboutUs() {
               What Makes Us Different?
             </h3>
 
-            <p className="mt-4 text-sm text-gray-400">
+            <p className="mt-4 text-sm text-[var(--site-text-4)]">
               We focus on making your experience better and easier.
             </p>
           </div>
@@ -184,9 +184,9 @@ export default function AboutUs() {
               return (
                 <div
                   key={feature.title}
-                  className="group rounded-2xl border border-white/10 bg-[#101525] p-6 transition duration-300 hover:-translate-y-2 hover:border-violet-500/40 hover:bg-[#151b30]"
+                  className="group rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface)] p-6 transition duration-300 hover:-translate-y-2 hover:border-violet-500/40 hover:bg-[var(--site-surface-3)]"
                 >
-                  <div className="mb-5 inline-flex rounded-xl bg-violet-500/10 p-4 text-violet-400 transition duration-300 group-hover:bg-violet-600 group-hover:text-white">
+                  <div className="mb-5 inline-flex rounded-xl bg-violet-500/10 p-4 text-[var(--site-accent)] transition duration-300 group-hover:bg-violet-600 group-hover:text-white">
                     <Icon size={26} />
                   </div>
 
@@ -194,7 +194,7 @@ export default function AboutUs() {
                     {feature.title}
                   </h4>
 
-                  <p className="text-sm leading-7 text-gray-400">
+                  <p className="text-sm leading-7 text-[var(--site-text-4)]">
                     {feature.description}
                   </p>
 
@@ -206,11 +206,11 @@ export default function AboutUs() {
         </div>
 
         {/* Contact CTA */}
-        <div className="relative mt-24 overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-r from-violet-950/60 to-indigo-950/60 px-6 py-12 text-center sm:px-12">
+        <div className="relative mt-24 overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-r from-[var(--site-cta-from)] to-[var(--site-cta-to)] px-6 py-12 text-center sm:px-12">
           <div className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-violet-500/10 blur-3xl" />
 
           <div className="relative">
-            <div className="mb-5 inline-flex rounded-2xl bg-violet-500/15 p-4 text-violet-400">
+            <div className="mb-5 inline-flex rounded-2xl bg-violet-500/15 p-4 text-[var(--site-accent)]">
               <Headset size={30} />
             </div>
 
@@ -218,7 +218,7 @@ export default function AboutUs() {
               Need Help? We&apos;re Here!
             </h3>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-400">
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--site-text-4)]">
               Have questions about our products? Contact us directly
               through Telegram or WhatsApp. We&apos;re happy to help.
             </p>

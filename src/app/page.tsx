@@ -10,7 +10,6 @@ const Home = () => {
       <Hero/>
       <FeaturedProducts/>
       <AboutUs/>
-      <Footer/>
     </div>
   );
 };

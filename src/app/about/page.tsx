@@ -101,13 +101,13 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080b16] text-white">
+    <main className="min-h-screen overflow-hidden bg-[var(--site-bg)] text-[var(--site-text)]">
 
       {/* Hero Image Carousel */}
       <section className="px-4 pt-10 sm:px-6 sm:pt-14">
         <div className="mx-auto max-w-7xl">
 
-          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-white/10 sm:h-[500px] lg:h-[560px]">
+          <div className="relative h-[420px] overflow-hidden rounded-3xl border border-[var(--site-border)] sm:h-[500px] lg:h-[560px]">
 
             {/* Carousel Images */}
             {slides.map((slide, index) => (
@@ -154,7 +154,7 @@ export default function AboutPage() {
                 ABOUT MCW VAULT
               </span>
 
-              <h1 className="max-w-3xl text-3xl font-extrabold sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl text-3xl font-extrabold text-white sm:text-5xl lg:text-6xl">
                 {slides[activeSlide].title}
               </h1>
 
@@ -186,7 +186,7 @@ export default function AboutPage() {
       {/* About Section */}
       <section className="mx-auto max-w-4xl px-5 py-20 text-center">
 
-        <span className="text-xs font-bold tracking-[4px] text-violet-400">
+        <span className="text-xs font-bold tracking-[4px] text-[var(--site-accent)]">
           WHO WE ARE
         </span>
 
@@ -194,7 +194,7 @@ export default function AboutPage() {
           About MCW Vault
         </h2>
 
-        <p className="mt-6 text-sm leading-8 text-gray-400 sm:text-base">
+        <p className="mt-6 text-sm leading-8 text-[var(--site-text-4)] sm:text-base">
           Welcome to MCW Vault, a digital marketplace where you can explore
           different digital products in one place. Our goal is to provide a
           simple and convenient shopping experience with easy product
@@ -208,7 +208,7 @@ export default function AboutPage() {
 
         <div className="mb-12 text-center">
 
-          <span className="text-xs font-bold tracking-[4px] text-violet-400">
+          <span className="text-xs font-bold tracking-[4px] text-[var(--site-accent)]">
             OUR COLLECTION
           </span>
 
@@ -216,7 +216,7 @@ export default function AboutPage() {
             Our Products
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-400">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[var(--site-text-4)]">
             Discover our available digital product categories and learn more
             about what we offer.
           </p>
@@ -228,26 +228,26 @@ export default function AboutPage() {
           {products.map((product) => (
             <div
               key={product.number}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-violet-500/40 hover:bg-violet-500/[0.05]"
+              className="group rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface)] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-violet-500/40 hover:bg-violet-500/[0.05]"
             >
 
               <div className="mb-6 flex items-center justify-between">
 
-                <span className="text-4xl font-black text-violet-500/30 transition-colors duration-300 group-hover:text-violet-400">
+                <span className="text-4xl font-black text-violet-500/30 transition-colors duration-300 group-hover:text-[var(--site-accent)]">
                   {product.number}
                 </span>
 
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-xl text-violet-400 transition-all duration-300 group-hover:bg-violet-600 group-hover:text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-xl text-[var(--site-accent)] transition-all duration-300 group-hover:bg-violet-600 group-hover:text-white">
                   ↗
                 </span>
 
               </div>
 
-              <h3 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-violet-400">
+              <h3 className="text-xl font-bold text-[var(--site-text)] transition-colors duration-300 group-hover:text-[var(--site-accent)]">
                 {product.title}
               </h3>
 
-              <p className="mt-4 text-sm leading-7 text-gray-400">
+              <p className="mt-4 text-sm leading-7 text-[var(--site-text-4)]">
                 {product.description}
               </p>
 
@@ -258,13 +258,13 @@ export default function AboutPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="border-y border-white/10 bg-white/[0.02] px-5 py-20">
+      <section className="border-y border-[var(--site-border)] bg-[var(--site-band)] px-5 py-20">
 
         <div className="mx-auto max-w-6xl">
 
           <div className="mb-12 text-center">
 
-            <span className="text-xs font-bold tracking-[4px] text-violet-400">
+            <span className="text-xs font-bold tracking-[4px] text-[var(--site-accent)]">
               WHY MCW VAULT
             </span>
 
@@ -279,18 +279,18 @@ export default function AboutPage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-[#080b16] p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:border-violet-500/40"
+                className="rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface)] p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:border-violet-500/40"
               >
 
-                <div className="text-4xl text-violet-400">
+                <div className="text-4xl text-[var(--site-accent)]">
                   {feature.icon}
                 </div>
 
-                <h3 className="mt-5 font-bold text-white">
+                <h3 className="mt-5 font-bold text-[var(--site-text)]">
                   {feature.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-gray-400">
+                <p className="mt-3 text-sm leading-7 text-[var(--site-text-4)]">
                   {feature.description}
                 </p>
 
@@ -310,7 +310,7 @@ export default function AboutPage() {
             Let&apos;s Connect!
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[var(--site-text-4)]">
             Have questions about our products? Feel free to contact our
             support team. We are here to help.
           </p>

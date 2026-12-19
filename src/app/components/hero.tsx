@@ -65,21 +65,21 @@ const socialIcons = [
   {
     name: "Facebook",
     icon: FacebookIcon,
-    color: "text-blue-400",
+    color: "text-[var(--site-info)]",
     bg: "bg-blue-500/15",
     position: "facebook",
   },
   {
     name: "Instagram",
     icon: InstagramIcon,
-    color: "text-pink-400",
+    color: "text-[var(--site-pink)]",
     bg: "bg-pink-500/15",
     position: "instagram",
   },
   {
     name: "WhatsApp",
     icon: WhatsAppIcon,
-    color: "text-green-400",
+    color: "text-[var(--site-success)]",
     bg: "bg-green-500/15",
     position: "whatsapp",
   },
@@ -114,7 +114,7 @@ const features = [
 
 export default function Hero() {
   return (
-    <section className="hero-section relative isolate overflow-hidden bg-[#090b13]">
+    <section className="hero-section relative isolate overflow-hidden bg-[var(--site-bg)]">
 
       {/* BACKGROUND */}
 
@@ -127,7 +127,7 @@ export default function Hero() {
           className="absolute inset-0 opacity-[0.035]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+              "linear-gradient(var(--site-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--site-grid-line) 1px, transparent 1px)",
             backgroundSize: "50px 50px",
           }}
         />
@@ -149,31 +149,31 @@ export default function Hero() {
 
             <div className="orbit-one absolute h-[230px] w-[230px] rounded-full border border-dashed border-violet-500/20 sm:h-[400px] sm:w-[400px]" />
 
-            <div className="orbit-two absolute h-[175px] w-[175px] rounded-full border border-white/[0.07] sm:h-[310px] sm:w-[310px]" />
+            <div className="orbit-two absolute h-[175px] w-[175px] rounded-full border border-[var(--site-border-soft)] sm:h-[310px] sm:w-[310px]" />
 
             {/* Center Card */}
 
-            <div className="center-card relative z-10 flex h-[155px] w-[155px] flex-col items-center justify-center rounded-[30px] border border-violet-400/20 bg-gradient-to-br from-[#242044] via-[#17172c] to-[#111421] shadow-[0_0_80px_rgba(124,58,237,0.2)] sm:h-[240px] sm:w-[240px] sm:rounded-[35px]">
+            <div className="center-card relative z-10 flex h-[155px] w-[155px] flex-col items-center justify-center rounded-[30px] border border-violet-400/20 bg-gradient-to-br from-[var(--hero-card-from)] via-[var(--hero-card-via)] to-[var(--hero-card-to)] shadow-[0_0_80px_rgba(124,58,237,0.2)] sm:h-[240px] sm:w-[240px] sm:rounded-[35px]">
 
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/15 sm:h-20 sm:w-20">
                 <ShoppingBag
                   size={30}
-                  className="text-violet-300 sm:h-10 sm:w-10"
+                  className="text-[var(--site-accent-soft)] sm:h-10 sm:w-10"
                 />
               </div>
 
-              <h2 className="mt-4 text-lg font-black tracking-wide text-white sm:mt-5 sm:text-2xl">
+              <h2 className="mt-4 text-lg font-black tracking-wide text-[var(--site-text)] sm:mt-5 sm:text-2xl">
                 MCW VAULT
               </h2>
 
-              <p className="mt-2 text-[8px] font-medium tracking-[0.2em] text-violet-300 sm:text-xs">
+              <p className="mt-2 text-[8px] font-medium tracking-[0.2em] text-[var(--site-accent-soft)] sm:text-xs">
                 DIGITAL MARKETPLACE
               </p>
 
               <div className="mt-3 flex items-center gap-1.5 sm:mt-4">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
 
-                <span className="text-[9px] text-slate-400">
+                <span className="text-[9px] text-[var(--site-text-4)]">
                   Explore the possibilities
                 </span>
               </div>
@@ -188,11 +188,11 @@ export default function Hero() {
               return (
                 <div
                   key={social.name}
-                  className={`social-float ${social.position} absolute z-20 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-white/10 ${social.bg} ${social.color} shadow-2xl backdrop-blur-xl sm:h-[75px] sm:w-[75px]`}
+                  className={`social-float ${social.position} absolute z-20 flex h-[52px] w-[52px] items-center justify-center rounded-2xl border border-[var(--site-border)] ${social.bg} ${social.color} shadow-2xl backdrop-blur-xl sm:h-[75px] sm:w-[75px]`}
                 >
                   <Icon />
 
-                  <span className="absolute -bottom-5 whitespace-nowrap text-[8px] font-bold tracking-wider text-slate-400 sm:-bottom-6 sm:text-[9px]">
+                  <span className="absolute -bottom-5 whitespace-nowrap text-[8px] font-bold tracking-wider text-[var(--site-text-4)] sm:-bottom-6 sm:text-[9px]">
                     {social.name}
                   </span>
                 </div>
@@ -201,9 +201,9 @@ export default function Hero() {
 
             {/* Sparkles */}
 
-            <Sparkles className="sparkle-one absolute left-[15%] top-[18%] h-5 w-5 text-violet-400/70" />
+            <Sparkles className="sparkle-one absolute left-[15%] top-[18%] h-5 w-5 text-[var(--site-accent)]/70" />
 
-            <Sparkles className="sparkle-two absolute bottom-[18%] right-[15%] h-5 w-5 text-indigo-400/70" />
+            <Sparkles className="sparkle-two absolute bottom-[18%] right-[15%] h-5 w-5 text-[var(--site-accent-2)]/70" />
 
             <div className="absolute right-[10%] top-[35%] h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_20px_5px_rgba(236,72,153,0.4)]" />
 
@@ -219,9 +219,9 @@ export default function Hero() {
 
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/[0.08] px-4 py-2">
 
-              <Sparkles size={14} className="text-violet-400" />
+              <Sparkles size={14} className="text-[var(--site-accent)]" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-violet-300 sm:text-[11px]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--site-accent-soft)] sm:text-[11px]">
                 Welcome to MCW Vault
               </span>
 
@@ -231,15 +231,15 @@ export default function Hero() {
 
             {/* Heading */}
 
-            <h1 className="mx-auto max-w-[700px] text-4xl font-black leading-[1.15] tracking-tight text-white sm:text-5xl md:text-6xl xl:text-[68px] lg:mx-0">
+            <h1 className="mx-auto max-w-[700px] text-4xl font-black leading-[1.15] tracking-tight text-[var(--site-text)] sm:text-5xl md:text-6xl xl:text-[68px] lg:mx-0">
 
               Your Trusted
 
-              <span className="mt-2 block bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">
+              <span className="mt-2 block bg-gradient-to-r from-[var(--site-accent)] via-[var(--site-accent)] to-[var(--site-accent-2)] bg-clip-text text-transparent">
                 Digital Marketplace
               </span>
 
-              <span className="mt-2 block text-white">
+              <span className="mt-2 block text-[var(--site-text)]">
                 Starts Here.
               </span>
 
@@ -247,7 +247,7 @@ export default function Hero() {
 
             {/* Description */}
 
-            <p className="mx-auto mt-6 max-w-[550px] text-sm leading-7 text-slate-400 sm:text-base sm:leading-8 lg:mx-0">
+            <p className="mx-auto mt-6 max-w-[550px] text-sm leading-7 text-[var(--site-text-4)] sm:text-base sm:leading-8 lg:mx-0">
               Discover a wide range of digital products in one place.
               Experience a smooth, simple and convenient digital shopping
               experience with MCW Vault.
@@ -277,7 +277,7 @@ export default function Hero() {
 
             {/* Features */}
 
-            <div className="mt-10 grid grid-cols-1 gap-5 border-t border-white/[0.08] pt-7 text-left sm:grid-cols-3 sm:gap-4">
+            <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[var(--site-border-soft)] pt-7 text-left sm:grid-cols-3 sm:gap-4">
 
               {features.map((feature) => {
                 const Icon = feature.icon;
@@ -289,15 +289,15 @@ export default function Hero() {
                   >
 
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-500/15 bg-violet-500/10">
-                      <Icon size={19} className="text-violet-400" />
+                      <Icon size={19} className="text-[var(--site-accent)]" />
                     </div>
 
                     <div>
-                      <p className="text-xs font-bold text-white">
+                      <p className="text-xs font-bold text-[var(--site-text)]">
                         {feature.title}
                       </p>
 
-                      <p className="mt-1 text-[10px] text-slate-500">
+                      <p className="mt-1 text-[10px] text-[var(--site-text-5)]">
                         {feature.description}
                       </p>
                     </div>

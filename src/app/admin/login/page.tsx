@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080b16] px-4 py-12 text-white">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--admin-bg)] px-4 py-12 text-[var(--admin-text)]">
 
       {/* Background Effects */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-violet-600/20 blur-[120px]" />
@@ -99,7 +99,7 @@ export default function AdminLoginPage() {
             MCW <span className="text-violet-500">VAULT</span>
           </Link>
 
-          <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-violet-400 shadow-lg shadow-violet-900/20">
+          <div className="mx-auto mt-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/10 text-[var(--admin-accent)] shadow-lg shadow-violet-900/20">
             <ShieldCheck size={34} />
           </div>
 
@@ -107,20 +107,20 @@ export default function AdminLoginPage() {
             Admin Login
           </h1>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-[var(--admin-text-3)]">
             Sign in to access your administration panel.
           </p>
         </div>
 
         {/* Login Card */}
-        <div className="rounded-3xl border border-white/10 bg-[#0d1221]/95 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-8">
+        <div className="rounded-3xl border border-[var(--admin-border)] bg-[var(--admin-surface)] p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-8">
 
           <div className="mb-7">
             <h2 className="text-lg font-bold">
               Welcome Back!
             </h2>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--admin-text-4)]">
               Enter your admin credentials below.
             </p>
           </div>
@@ -129,14 +129,14 @@ export default function AdminLoginPage() {
 
             {/* Email */}
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-300">
+              <label className="mb-2 block text-sm font-semibold text-[var(--admin-text-2)]">
                 Email Address
               </label>
 
               <div className="relative">
                 <Mail
                   size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--admin-text-4)]"
                 />
 
                 <input
@@ -147,21 +147,21 @@ export default function AdminLoginPage() {
                   placeholder="admin@example.com"
                   required
                   autoComplete="username"
-                  className="w-full rounded-xl border border-white/10 bg-[#080b16] py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10"
+                  className="w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg)] py-3.5 pl-12 pr-4 text-sm text-[var(--admin-text)] outline-none transition placeholder:text-[var(--admin-placeholder)] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-300">
+              <label className="mb-2 block text-sm font-semibold text-[var(--admin-text-2)]">
                 Password
               </label>
 
               <div className="relative">
                 <LockKeyhole
                   size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--admin-text-4)]"
                 />
 
                 <input
@@ -172,13 +172,13 @@ export default function AdminLoginPage() {
                   placeholder="Enter your password"
                   required
                   autoComplete="current-password"
-                  className="w-full rounded-xl border border-white/10 bg-[#080b16] py-3.5 pl-12 pr-12 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10"
+                  className="w-full rounded-xl border border-[var(--admin-border)] bg-[var(--admin-bg)] py-3.5 pl-12 pr-12 text-sm text-[var(--admin-text)] outline-none transition placeholder:text-[var(--admin-placeholder)] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--admin-text-4)] transition hover:text-[var(--admin-text)]"
                 >
                   {showPassword ? (
                     <EyeOff size={19} />
@@ -217,7 +217,7 @@ export default function AdminLoginPage() {
               className="shrink-0 text-amber-400"
             />
 
-            <p className="text-xs leading-6 text-slate-400">
+            <p className="text-xs leading-6 text-[var(--admin-text-3)]">
               <span className="font-semibold text-amber-400">
                 Restricted Access:
               </span>{" "}
@@ -230,12 +230,12 @@ export default function AdminLoginPage() {
         <div className="mt-7 text-center">
           <Link
             href="/"
-            className="text-sm text-slate-500 transition hover:text-violet-400"
+            className="text-sm text-[var(--admin-text-4)] transition hover:text-[var(--admin-accent)]"
           >
             ← Back to Home
           </Link>
 
-          <p className="mt-5 text-xs text-slate-600">
+          <p className="mt-5 text-xs text-[var(--admin-placeholder)]">
             © 2026 MCW Vault. All rights reserved.
           </p>
         </div>
