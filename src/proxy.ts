@@ -1,17 +1,29 @@
-import dns from 'node:dns';
-dns.setServers(['8.8.8.8', '8.8.4.4']);
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/app/lib/auth";
 
 export async function proxy(request: NextRequest) {
-  const session = await auth.api.getSession({
-    headers: request.headers,
-  });
+  const loginUrl = new URL("/admin/login", request.url);
 
-  if (!session) {
-    return NextResponse.redirect(
-      new URL("/admin/login", request.url)
+  try {
+    const sessionResponse = await fetch(
+      new URL("/api/auth/get-session", request.url),
+      {
+        headers: {
+          cookie: request.headers.get("cookie") ?? "",
+        },
+        cache: "no-store",
+      }
     );
+
+    const session = sessionResponse.ok
+      ? await sessionResponse.json()
+      : null;
+
+    if (!session) {
+      return NextResponse.redirect(loginUrl);
+    }
+  } catch (error) {
+    console.error("Auth check failed:", error);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
