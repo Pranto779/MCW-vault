@@ -7,7 +7,7 @@ export async function proxy(request: NextRequest) {
   });
 
   if (!session) {
-    const loginUrl = new URL("/admin/login", request.url);
+    const loginUrl = new URL("yyy/admin/login", request.url);
 
     loginUrl.searchParams.set(
       "callbackUrl",

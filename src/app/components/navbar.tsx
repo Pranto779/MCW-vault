@@ -73,10 +73,9 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
   const isAdmin = session?.user?.role === "admin";
 
-  const getCategoryUrl = (category: string) => {
-    return `/allproducts?category=${encodeURIComponent(category)}`;
-  };
-
+ const getCategoryUrl = (category: string) => {
+  return "/allproducts?category=" + encodeURIComponent(category);
+};
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
