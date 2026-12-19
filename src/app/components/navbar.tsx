@@ -16,9 +16,11 @@ import {
   Globe,
   ArrowUpRight,
   Layers3,
-  Headset,
   Mail,
   MessageCircle,
+  Sparkles,
+  Megaphone,
+  Zap,
 } from "lucide-react";
 
 const categories = [
@@ -56,6 +58,13 @@ const categories = [
   },
 ];
 
+const announcements = [
+  "Welcome to MCW Vault — Your Trusted Digital Marketplace!",
+  "Explore our latest digital products and collections.",
+  "Need help? Contact our support team anytime.",
+  "Discover a smooth and convenient shopping experience.",
+];
+
 export default function Navbar() {
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -63,12 +72,11 @@ export default function Navbar() {
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Support Links
+  // SUPPORT LINKS
   const telegramSupport = "https://t.me/mahde3k39";
-
-  // Add WhatsApp number later (Example: 8801XXXXXXXXX)
   const whatsappSupport = "";
 
+  // CLOSE DROPDOWN OUTSIDE CLICK
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -104,19 +112,27 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#090b13]/95 backdrop-blur-xl">
 
-      {/* Top Accent Line */}
+      {/* TOP ACCENT LINE */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent" />
+
+      {/* ================= NAVBAR ================= */}
 
       <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
 
         {/* LOGO */}
+
         <Link
           href="/"
           onClick={closeMobileMenu}
           className="group flex shrink-0 items-center gap-3"
         >
           <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-violet-400/30 bg-gradient-to-br from-violet-600 to-indigo-700 shadow-lg shadow-violet-600/20 transition-transform duration-300 group-hover:scale-105">
-            <ShieldCheck size={25} strokeWidth={2} className="text-white" />
+            <ShieldCheck
+              size={25}
+              strokeWidth={2}
+              className="text-white"
+            />
+
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-white/10" />
           </div>
 
@@ -132,6 +148,7 @@ export default function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
+
         <div className="hidden items-center gap-8 lg:flex">
 
           <Link
@@ -142,6 +159,7 @@ export default function Navbar() {
           </Link>
 
           {/* CATEGORY DROPDOWN */}
+
           <div ref={dropdownRef} className="relative">
             <button
               type="button"
@@ -168,7 +186,6 @@ export default function Navbar() {
             {categoryOpen && (
               <div className="absolute left-1/2 top-full z-50 mt-6 w-[390px] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 bg-[#111320] p-3 shadow-[0_25px_80px_rgba(0,0,0,0.6)]">
 
-                {/* Dropdown Header */}
                 <div className="border-b border-white/[0.07] px-3 pb-3 pt-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
@@ -181,7 +198,6 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                {/* Category Items */}
                 <div className="mt-2 grid gap-1">
                   {categories.map((category) => {
                     const Icon = category.icon;
@@ -193,7 +209,9 @@ export default function Navbar() {
                         onClick={() => setCategoryOpen(false)}
                         className="group/item flex items-center gap-3 rounded-xl px-3 py-3 transition-all duration-200 hover:bg-white/[0.06]"
                       >
-                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${category.bg}`}>
+                        <div
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${category.bg}`}
+                        >
                           <Icon size={19} className={category.color} />
                         </div>
 
@@ -216,7 +234,6 @@ export default function Navbar() {
                   })}
                 </div>
 
-                {/* Dropdown Footer */}
                 <Link
                   href="/categories"
                   onClick={() => setCategoryOpen(false)}
@@ -246,9 +263,11 @@ export default function Navbar() {
         </div>
 
         {/* DESKTOP RIGHT SECTION */}
+
         <div className="hidden items-center gap-3 lg:flex">
 
-          {/* TELEGRAM SUPPORT */}
+          {/* TELEGRAM */}
+
           <a
             href={telegramSupport}
             target="_blank"
@@ -261,6 +280,7 @@ export default function Navbar() {
               <span className="text-xs font-bold text-white">
                 Telegram
               </span>
+
               <span className="text-[10px] text-slate-400">
                 Support
               </span>
@@ -269,9 +289,14 @@ export default function Navbar() {
             <ArrowUpRight size={14} className="text-sky-400" />
           </a>
 
-          {/* WHATSAPP SUPPORT */}
+          {/* WHATSAPP */}
+
           <a
-            href={whatsappSupport ? `https://wa.me/${whatsappSupport}` : undefined}
+            href={
+              whatsappSupport
+                ? `https://wa.me/${whatsappSupport}`
+                : undefined
+            }
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Support"
@@ -283,6 +308,7 @@ export default function Navbar() {
               <span className="text-xs font-bold text-white">
                 WhatsApp
               </span>
+
               <span className="text-[10px] text-slate-400">
                 Support
               </span>
@@ -294,20 +320,25 @@ export default function Navbar() {
           <div className="h-8 w-px bg-white/10" />
 
           {/* ADMIN LOGIN */}
+
           <Link
             href="/admin/login"
             className="group flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition-all duration-300 hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-600/30"
           >
             <LockKeyhole size={16} />
             Admin Login
-            <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+
+            <ArrowUpRight
+              size={15}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
 
         {/* MOBILE RIGHT SECTION */}
+
         <div className="flex items-center gap-2 lg:hidden">
 
-          {/* MOBILE TELEGRAM */}
           <a
             href={telegramSupport}
             target="_blank"
@@ -318,9 +349,12 @@ export default function Navbar() {
             <Send size={19} />
           </a>
 
-          {/* MOBILE WHATSAPP */}
           <a
-            href={whatsappSupport ? `https://wa.me/${whatsappSupport}` : undefined}
+            href={
+              whatsappSupport
+                ? `https://wa.me/${whatsappSupport}`
+                : undefined
+            }
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Support"
@@ -329,7 +363,6 @@ export default function Navbar() {
             <MessageCircle size={19} />
           </a>
 
-          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -342,9 +375,60 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* MOBILE NAVIGATION */}
+      {/* ================= ANNOUNCEMENT MARQUEE ================= */}
+
+      <div className="relative flex h-10 w-full items-center overflow-hidden border-t border-white/[0.06] bg-gradient-to-r from-violet-950 via-[#17102e] to-indigo-950">
+
+        {/* LEFT BADGE */}
+
+        <div className="relative z-20 flex h-full shrink-0 items-center gap-2 border-r border-white/10 bg-gradient-to-r from-violet-600 to-indigo-600 px-3 sm:px-5">
+          <Megaphone size={15} className="text-white" />
+
+          <span className="text-[10px] font-black uppercase tracking-wider text-white sm:text-xs">
+            Announcement
+          </span>
+        </div>
+
+        {/* MARQUEE AREA */}
+
+        <div className="marquee-wrapper flex flex-1 items-center overflow-hidden">
+
+          <div className="marquee-track flex w-max items-center">
+
+            {[...announcements, ...announcements].map((message, index) => (
+              <div
+                key={index}
+                className="flex shrink-0 items-center gap-3 px-6 sm:px-10"
+              >
+                <Sparkles
+                  size={13}
+                  className="shrink-0 text-violet-400"
+                />
+
+                <span className="whitespace-nowrap text-[10px] font-medium text-slate-200 sm:text-xs">
+                  {message}
+                </span>
+
+                <Zap
+                  size={13}
+                  className="shrink-0 text-yellow-400"
+                />
+              </div>
+            ))}
+
+          </div>
+        </div>
+
+        {/* RIGHT GLOW */}
+
+        <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-indigo-950 to-transparent sm:w-16" />
+
+      </div>
+
+      {/* ================= MOBILE NAVIGATION ================= */}
+
       {mobileOpen && (
-        <div className="max-h-[calc(100dvh-78px)] overflow-y-auto border-t border-white/10 bg-[#0d0f19] px-4 pb-6 pt-4 lg:hidden">
+        <div className="max-h-[calc(100dvh-118px)] overflow-y-auto border-t border-white/10 bg-[#0d0f19] px-4 pb-6 pt-4 lg:hidden">
 
           <div className="flex flex-col gap-1">
 
@@ -356,7 +440,8 @@ export default function Navbar() {
               Home
             </Link>
 
-            {/* MOBILE CATEGORY DROPDOWN */}
+            {/* MOBILE CATEGORIES */}
+
             <div className="mt-2">
               <button
                 type="button"
@@ -389,7 +474,9 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex min-h-[90px] flex-col justify-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 transition-colors hover:border-violet-500/30 hover:bg-violet-500/10"
                       >
-                        <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${category.bg}`}>
+                        <div
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg ${category.bg}`}
+                        >
                           <Icon size={17} className={category.color} />
                         </div>
 
@@ -431,7 +518,8 @@ export default function Navbar() {
               About Us
             </Link>
 
-            {/* MOBILE TELEGRAM SUPPORT */}
+            {/* MOBILE TELEGRAM */}
+
             <a
               href={telegramSupport}
               target="_blank"
@@ -444,9 +532,14 @@ export default function Navbar() {
               <ArrowUpRight size={16} />
             </a>
 
-            {/* MOBILE WHATSAPP SUPPORT */}
+            {/* MOBILE WHATSAPP */}
+
             <a
-              href={whatsappSupport ? `https://wa.me/${whatsappSupport}` : undefined}
+              href={
+                whatsappSupport
+                  ? `https://wa.me/${whatsappSupport}`
+                  : undefined
+              }
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMobileMenu}
@@ -457,7 +550,8 @@ export default function Navbar() {
               <ArrowUpRight size={16} />
             </a>
 
-            {/* MOBILE ADMIN LOGIN */}
+            {/* ADMIN LOGIN */}
+
             <Link
               href="/admin/login"
               onClick={closeMobileMenu}
@@ -466,9 +560,39 @@ export default function Navbar() {
               <LockKeyhole size={17} />
               Admin Login
             </Link>
+
           </div>
         </div>
       )}
+
+      {/* ================= MARQUEE ANIMATION ================= */}
+
+      <style jsx>{`
+        .marquee-track {
+          animation: marquee 35s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+          animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track {
+            animation: none;
+          }
+        }
+      `}</style>
+
     </header>
   );
 }
