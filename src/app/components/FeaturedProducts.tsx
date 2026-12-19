@@ -9,8 +9,6 @@ import {
   Send,
   ShoppingBag,
   Loader2,
-  Minus,
-  Plus,
   Package,
 } from "lucide-react";
 
@@ -33,7 +31,6 @@ interface Product {
 export default function FeaturedProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [quantities, setQuantities] = useState<Record<string, number>>({});
 
   // Fetch Products
   useEffect(() => {
@@ -100,45 +97,13 @@ export default function FeaturedProducts() {
     return Number.isFinite(parsedStock) ? Math.max(0, parsedStock) : 0;
   };
 
-  // Quantity Update
-  const updateQuantity = (
-    product: Product,
-    action: "increase" | "decrease",
-  ) => {
-    const stock = getStock(product.stock);
-    const currentQuantity = quantities[product._id] || 1;
-
-    if (action === "increase") {
-      if (currentQuantity >= Math.min(stock, 99)) {
-        toast.error("Maximum available stock reached");
-        return;
-      }
-
-      setQuantities((prev) => ({
-        ...prev,
-        [product._id]: currentQuantity + 1,
-      }));
-    } else {
-      if (currentQuantity > 1) {
-        setQuantities((prev) => ({
-          ...prev,
-          [product._id]: currentQuantity - 1,
-        }));
-      }
-    }
-  };
-
   // Telegram Link
-  const getTelegramLink = (product: Product, quantity: number) => {
-    const total = product.price * quantity;
-
+  const getTelegramLink = (product: Product) => {
     const message = `Hello, I am interested in buying this product.
 
 Product: ${product.name}
 Category: ${product.category}
 Price: $${product.price}
-Quantity: ${quantity}
-Total: $${total}
 
 Please provide more details.`;
 
@@ -208,8 +173,6 @@ Please provide more details.`;
             {products.map((product) => {
               const stock = getStock(product.stock);
               const isAvailable = stock > 0;
-              const quantity = quantities[product._id] || 1;
-              const totalPrice = product.price * quantity;
 
               return (
                 <div
@@ -226,7 +189,10 @@ Please provide more details.`;
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
-                        <Package size={45} className="text-[var(--site-placeholder)]" />
+                        <Package
+                          size={45}
+                          className="text-[var(--site-placeholder)]"
+                        />
                       </div>
                     )}
 
@@ -302,40 +268,6 @@ Please provide more details.`;
                       </div>
                     </div>
 
-                    {/* Quantity Selector */}
-                    <div className="mb-3 flex items-center justify-between rounded-lg border border-[var(--site-border)] bg-[var(--site-bg)] p-2">
-                      <span className="text-xs font-medium text-[var(--site-text-4)]">
-                        Quantity
-                      </span>
-
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(product, "decrease")}
-                          disabled={!isAvailable || quantity <= 1}
-                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--site-border)] text-[var(--site-text-3)] transition hover:border-violet-500 hover:bg-violet-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <Minus size={14} />
-                        </button>
-
-                        <span className="min-w-5 text-center text-sm font-bold text-[var(--site-text)]">
-                          {quantity}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(product, "increase")}
-                          disabled={
-                            !isAvailable ||
-                            quantity >= Math.min(stock, 99)
-                          }
-                          className="flex h-7 w-7 items-center justify-center rounded-md border border-[var(--site-border)] text-[var(--site-text-3)] transition hover:border-violet-500 hover:bg-violet-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <Plus size={14} />
-                        </button>
-                      </div>
-                    </div>
-
                     {/* Total Price */}
                     <div className="mb-3 flex items-center justify-between">
                       <span className="text-xs font-medium text-[var(--site-text-5)]">
@@ -343,7 +275,7 @@ Please provide more details.`;
                       </span>
 
                       <span className="text-base font-bold text-[var(--site-accent)]">
-                        ${totalPrice}
+                        ${product.price}
                       </span>
                     </div>
 
@@ -351,7 +283,7 @@ Please provide more details.`;
                     <a
                       href={
                         isAvailable
-                          ? getTelegramLink(product, quantity)
+                          ? getTelegramLink(product)
                           : undefined
                       }
                       target={isAvailable ? "_blank" : undefined}
