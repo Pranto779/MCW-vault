@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+import { toast } from "sonner";
+import { authClient, useSession } from "@/app/lib/auth-client";
 
 import {
   ShieldCheck,
@@ -21,6 +25,10 @@ import {
   Sparkles,
   Megaphone,
   Zap,
+  UserRound,
+  LayoutDashboard,
+  LogOut,
+  Loader2,
 } from "lucide-react";
 
 const categories = [
@@ -66,30 +74,53 @@ const announcements = [
 ];
 
 export default function Navbar() {
+  const router = useRouter();
+
+  // Better Auth Session
+  const { data: session, isPending } = useSession();
+
+  // Navbar States
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false);
+  const [adminDropdownOpen, setAdminDropdownOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
+  // Refs
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const adminRef = useRef<HTMLDivElement>(null);
 
-  // SUPPORT LINKS
+  // Support Links
   const telegramSupport = "https://t.me/mahde3k39";
   const whatsappSupport = "";
 
-  // CLOSE DROPDOWN OUTSIDE CLICK
+  // Admin Role Check
+  const isAdmin = session?.user?.role === "admin";
+
+  // Close Dropdown Outside Click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+
       if (
         dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
+        !dropdownRef.current.contains(target)
       ) {
         setCategoryOpen(false);
+      }
+
+      if (
+        adminRef.current &&
+        !adminRef.current.contains(target)
+      ) {
+        setAdminDropdownOpen(false);
       }
     };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setCategoryOpen(false);
+        setAdminDropdownOpen(false);
         setMobileOpen(false);
         setMobileCategoryOpen(false);
       }
@@ -104,9 +135,47 @@ export default function Navbar() {
     };
   }, []);
 
+  // Close Mobile Menu
   const closeMobileMenu = () => {
     setMobileOpen(false);
     setMobileCategoryOpen(false);
+    setAdminDropdownOpen(false);
+  };
+
+  // Logout Handler
+  const handleLogout = async () => {
+    if (loggingOut) return;
+
+    setLoggingOut(true);
+
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        throw new Error(error.message || "Logout failed");
+      }
+
+      setAdminDropdownOpen(false);
+      setMobileOpen(false);
+
+      toast.success("Logged out successfully!", {
+        description: "You have been logged out of your account.",
+        duration: 2500,
+      });
+
+      router.replace("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout error:", error);
+
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
@@ -319,20 +388,100 @@ export default function Navbar() {
 
           <div className="h-8 w-px bg-white/10" />
 
-          {/* ADMIN LOGIN */}
+          {/* ADMIN ACCOUNT */}
 
-          <Link
-            href="/admin/login"
-            className="group flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition-all duration-300 hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-600/30"
-          >
-            <LockKeyhole size={16} />
-            Admin Login
+          {isPending ? (
+            <div className="h-11 w-28 animate-pulse rounded-xl bg-white/5" />
+          ) : isAdmin ? (
 
-            <ArrowUpRight
-              size={15}
-              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </Link>
+            <div ref={adminRef} className="relative">
+
+              <button
+                type="button"
+                onClick={() =>
+                  setAdminDropdownOpen(!adminDropdownOpen)
+                }
+                aria-expanded={adminDropdownOpen}
+                className="flex items-center gap-3 rounded-xl border border-violet-500/20 bg-violet-500/10 px-3 py-2 transition hover:bg-violet-500/15"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600">
+                  <UserRound size={19} className="text-white" />
+                </div>
+
+                <div className="max-w-[110px] text-left">
+                  <p className="truncate text-sm font-bold text-white">
+                    {session?.user?.name}
+                  </p>
+
+                  <span className="text-[9px] font-black uppercase tracking-widest text-violet-400">
+                    Admin
+                  </span>
+                </div>
+
+                <ChevronDown
+                  size={16}
+                  className={`text-violet-300 transition-transform ${
+                    adminDropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {/* ADMIN DROPDOWN */}
+
+              {adminDropdownOpen && (
+                <div className="absolute right-0 top-full z-50 mt-3 w-60 overflow-hidden rounded-2xl border border-white/10 bg-[#111320] p-2 shadow-2xl">
+
+                  <div className="border-b border-white/10 px-3 py-3">
+                    <p className="truncate text-sm font-bold text-white">
+                      {session?.user?.name}
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-500">
+                      Administrator Account
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/admin/dashboard"
+                    onClick={() => setAdminDropdownOpen(false)}
+                    className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition hover:bg-violet-500/10 hover:text-violet-300"
+                  >
+                    <LayoutDashboard size={18} />
+                    Dashboard
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-red-400 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {loggingOut ? (
+                      <Loader2 size={18} className="animate-spin" />
+                    ) : (
+                      <LogOut size={18} />
+                    )}
+
+                    {loggingOut ? "Logging out..." : "Logout"}
+                  </button>
+                </div>
+              )}
+            </div>
+
+          ) : (
+            <Link
+              href="/admin/login"
+              className="group flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-900/20 transition-all duration-300 hover:from-violet-500 hover:to-indigo-500 hover:shadow-violet-600/30"
+            >
+              <LockKeyhole size={16} />
+              Admin Login
+
+              <ArrowUpRight
+                size={15}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+          )}
         </div>
 
         {/* MOBILE RIGHT SECTION */}
@@ -392,29 +541,30 @@ export default function Navbar() {
         {/* MARQUEE AREA */}
 
         <div className="marquee-wrapper flex flex-1 items-center overflow-hidden">
-
           <div className="marquee-track flex w-max items-center">
 
-            {[...announcements, ...announcements].map((message, index) => (
-              <div
-                key={index}
-                className="flex shrink-0 items-center gap-3 px-6 sm:px-10"
-              >
-                <Sparkles
-                  size={13}
-                  className="shrink-0 text-violet-400"
-                />
+            {[...announcements, ...announcements].map(
+              (message, index) => (
+                <div
+                  key={index}
+                  className="flex shrink-0 items-center gap-3 px-6 sm:px-10"
+                >
+                  <Sparkles
+                    size={13}
+                    className="shrink-0 text-violet-400"
+                  />
 
-                <span className="whitespace-nowrap text-[10px] font-medium text-slate-200 sm:text-xs">
-                  {message}
-                </span>
+                  <span className="whitespace-nowrap text-[10px] font-medium text-slate-200 sm:text-xs">
+                    {message}
+                  </span>
 
-                <Zap
-                  size={13}
-                  className="shrink-0 text-yellow-400"
-                />
-              </div>
-            ))}
+                  <Zap
+                    size={13}
+                    className="shrink-0 text-yellow-400"
+                  />
+                </div>
+              )
+            )}
 
           </div>
         </div>
@@ -422,7 +572,6 @@ export default function Navbar() {
         {/* RIGHT GLOW */}
 
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-indigo-950 to-transparent sm:w-16" />
-
       </div>
 
       {/* ================= MOBILE NAVIGATION ================= */}
@@ -445,7 +594,9 @@ export default function Navbar() {
             <div className="mt-2">
               <button
                 type="button"
-                onClick={() => setMobileCategoryOpen(!mobileCategoryOpen)}
+                onClick={() =>
+                  setMobileCategoryOpen(!mobileCategoryOpen)
+                }
                 aria-expanded={mobileCategoryOpen}
                 className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5"
               >
@@ -464,6 +615,7 @@ export default function Navbar() {
 
               {mobileCategoryOpen && (
                 <div className="mt-2 grid grid-cols-2 gap-2 px-1">
+
                   {categories.map((category) => {
                     const Icon = category.icon;
 
@@ -477,7 +629,10 @@ export default function Navbar() {
                         <div
                           className={`flex h-8 w-8 items-center justify-center rounded-lg ${category.bg}`}
                         >
-                          <Icon size={17} className={category.color} />
+                          <Icon
+                            size={17}
+                            className={category.color}
+                          />
                         </div>
 
                         <span className="text-xs font-semibold text-slate-200">
@@ -550,16 +705,71 @@ export default function Navbar() {
               <ArrowUpRight size={16} />
             </a>
 
-            {/* ADMIN LOGIN */}
+            {/* MOBILE ADMIN ACCOUNT */}
 
-            <Link
-              href="/admin/login"
-              onClick={closeMobileMenu}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-3.5 text-sm font-semibold text-white"
-            >
-              <LockKeyhole size={17} />
-              Admin Login
-            </Link>
+            {isPending ? (
+              <div className="mt-3 h-20 animate-pulse rounded-xl bg-white/5" />
+            ) : isAdmin ? (
+
+              <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/5 p-3">
+
+                <div className="flex items-center gap-3 px-2 py-2">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600">
+                    <UserRound size={20} />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-white">
+                      {session?.user?.name}
+                    </p>
+
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-violet-400">
+                      Admin
+                    </span>
+                  </div>
+                </div>
+
+                <Link
+                  href="/admin/dashboard"
+                  onClick={closeMobileMenu}
+                  className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-200 transition hover:bg-violet-500/10"
+                >
+                  <LayoutDashboard
+                    size={18}
+                    className="text-violet-400"
+                  />
+                  Dashboard
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                >
+                  {loggingOut ? (
+                    <Loader2
+                      size={18}
+                      className="animate-spin"
+                    />
+                  ) : (
+                    <LogOut size={18} />
+                  )}
+
+                  {loggingOut ? "Logging out..." : "Logout"}
+                </button>
+              </div>
+
+            ) : (
+              <Link
+                href="/admin/login"
+                onClick={closeMobileMenu}
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 py-3.5 text-sm font-semibold text-white"
+              >
+                <LockKeyhole size={17} />
+                Admin Login
+              </Link>
+            )}
 
           </div>
         </div>
@@ -592,7 +802,6 @@ export default function Navbar() {
           }
         }
       `}</style>
-
     </header>
   );
 }

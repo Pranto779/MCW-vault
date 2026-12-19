@@ -2,8 +2,7 @@
 
 import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Package,
@@ -15,7 +14,10 @@ import {
   UserRound,
   ChevronRight,
   Eye,
+  Loader2,
 } from "lucide-react";
+import { toast } from "sonner";
+import { authClient } from "@/app/lib/auth-client";
 
 const navItems = [
   {
@@ -43,13 +45,48 @@ export default function AdminShell({
   title: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const isActive = (href: string) => pathname === href;
 
+  // Logout Handler
+  const handleLogout = async () => {
+    if (loggingOut) return;
+
+    setLoggingOut(true);
+
+    try {
+      const { error } = await authClient.signOut();
+
+      if (error) {
+        throw new Error(error.message || "Logout failed");
+      }
+
+      toast.success("Successfully logged out!", {
+        description: "See you again soon.",
+        duration: 2500,
+      });
+
+      router.replace("/admin/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout error:", error);
+
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
+      setLoggingOut(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#080b16] text-white">
-
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -73,6 +110,7 @@ export default function AdminShell({
           <button
             onClick={() => setSidebarOpen(false)}
             className="text-slate-400 hover:text-white lg:hidden"
+            aria-label="Close sidebar"
           >
             <X size={23} />
           </button>
@@ -137,25 +175,32 @@ export default function AdminShell({
             View Website
           </Link>
 
-          <Link
-            href="/admin/login"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 transition hover:bg-red-500/10"
+          {/* Logout Button */}
+          <button
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-400 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <LogOut size={18} />
-            Logout
-          </Link>
+            {loggingOut ? (
+              <Loader2 size={18} className="animate-spin" />
+            ) : (
+              <LogOut size={18} />
+            )}
+
+            {loggingOut ? "Logging out..." : "Logout"}
+          </button>
         </div>
       </aside>
 
       {/* Main Content */}
       <main className="min-h-screen lg:ml-72">
-
         {/* Topbar */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-white/10 bg-[#080b16]/90 px-4 backdrop-blur-xl sm:px-7">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
               className="rounded-lg border border-white/10 p-2 text-slate-300 transition hover:bg-white/5 lg:hidden"
+              aria-label="Open sidebar"
             >
               <Menu size={21} />
             </button>
@@ -174,7 +219,10 @@ export default function AdminShell({
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="relative rounded-xl border border-white/10 p-2.5 text-slate-400 transition hover:text-white">
+            <button
+              className="relative rounded-xl border border-white/10 p-2.5 text-slate-400 transition hover:text-white"
+              aria-label="Notifications"
+            >
               <Bell size={19} />
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-violet-500" />
             </button>

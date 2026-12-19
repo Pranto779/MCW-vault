@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   ShieldCheck,
@@ -15,8 +16,11 @@ import {
 } from "lucide-react";
 
 import { toast } from "sonner";
+import { authClient, signIn } from "@/app/lib/auth-client";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -43,9 +47,33 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      // Admin authentication API will be connected here.
-      toast.error("Authentication API is not connected yet.");
-    } catch {
+      const { data, error } = await signIn.email({
+        email: formData.email,
+        password: formData.password,
+      });
+
+      if (error) {
+        toast.error(error.message || "Invalid email or password.");
+        return;
+      }
+
+      if (!data?.user) {
+        toast.error("Authentication failed. Please try again.");
+        return;
+      }
+
+      if (data.user.role !== "admin") {
+        await authClient.signOut();
+        toast.error("Access denied! Admin permission required.");
+        return;
+      }
+
+      toast.success("Admin login successful!");
+
+      router.replace("/admin/dashboard");
+      router.refresh();
+    } catch (error) {
+      console.error("Admin login error:", error);
       toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -57,6 +85,7 @@ export default function AdminLoginPage() {
 
       {/* Background Effects */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-violet-600/20 blur-[120px]" />
+
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-indigo-600/20 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-md">
@@ -87,7 +116,10 @@ export default function AdminLoginPage() {
         <div className="rounded-3xl border border-white/10 bg-[#0d1221]/95 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-8">
 
           <div className="mb-7">
-            <h2 className="text-lg font-bold">Welcome Back!</h2>
+            <h2 className="text-lg font-bold">
+              Welcome Back!
+            </h2>
+
             <p className="mt-1 text-sm text-slate-500">
               Enter your admin credentials below.
             </p>
@@ -175,6 +207,7 @@ export default function AdminLoginPage() {
                 </>
               )}
             </button>
+
           </form>
 
           {/* Security Notice */}
@@ -206,6 +239,7 @@ export default function AdminLoginPage() {
             © 2026 MCW Vault. All rights reserved.
           </p>
         </div>
+
       </div>
     </main>
   );
