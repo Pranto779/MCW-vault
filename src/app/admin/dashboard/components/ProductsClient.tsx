@@ -13,6 +13,7 @@ import {
   X,
   Save,
   Loader2,
+  AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -56,6 +57,10 @@ export default function ProductsClient({
     useState<Product | null>(null);
 
   const [formData, setFormData] = useState<ProductForm>(emptyForm);
+
+  const [deletingProduct, setDeletingProduct] =
+    useState<Product | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   // Statistics
   const availableProducts = products.filter((product) =>
@@ -153,25 +158,26 @@ export default function ProductsClient({
   };
 
   // Delete Product
-  const handleDelete = async (product: Product) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete " + product.name + "?"
-    );
+  const handleDelete = async () => {
+    if (!deletingProduct) return;
 
-    if (!confirmed) return;
+    setDeleting(true);
 
     try {
-      await deleteProduct(product._id);
+      await deleteProduct(deletingProduct._id);
 
       setProducts((previous) =>
-        previous.filter((item) => item._id !== product._id)
+        previous.filter((item) => item._id !== deletingProduct._id)
       );
 
       toast.success("Product deleted successfully!");
+      setDeletingProduct(null);
       router.refresh();
     } catch (error) {
       console.error(error);
       toast.error("Failed to delete product");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -360,7 +366,7 @@ export default function ProductsClient({
                       </button>
 
                       <button
-                        onClick={() => handleDelete(product)}
+                        onClick={() => setDeletingProduct(product)}
                         className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--admin-border)] py-2.5 text-xs font-semibold text-[var(--admin-danger)] transition hover:bg-red-500/10"
                       >
                         <Trash2 size={15} />
@@ -537,6 +543,58 @@ export default function ProductsClient({
               </button>
 
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deletingProduct && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--admin-border)] bg-[var(--admin-surface-2)] p-6 shadow-2xl">
+
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 text-[var(--admin-danger)]">
+              <AlertTriangle size={28} />
+            </div>
+
+            <h2 className="text-center text-xl font-bold text-[var(--admin-text)]">
+              Delete Product?
+            </h2>
+
+            <p className="mt-2 text-center text-sm leading-6 text-[var(--admin-text-3)]">
+              Are you sure you want to delete{" "}
+              <span className="font-semibold text-[var(--admin-text)]">
+                {deletingProduct.name}
+              </span>
+              ? This action cannot be undone.
+            </p>
+
+            <div className="mt-6 flex justify-center gap-3">
+              <button
+                onClick={() => setDeletingProduct(null)}
+                disabled={deleting}
+                className="rounded-lg border border-[var(--admin-border)] px-5 py-2.5 text-sm text-[var(--admin-text-2)] transition hover:bg-[var(--admin-hover)] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                onClick={handleDelete}
+                disabled={deleting}
+                className="flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500 disabled:opacity-50"
+              >
+                {deleting ? (
+                  <>
+                    <Loader2 size={15} className="animate-spin" />
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={15} />
+                    Yes, Delete
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}
