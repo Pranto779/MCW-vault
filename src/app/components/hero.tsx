@@ -258,7 +258,7 @@ export default function Hero() {
             <div className="mt-8 flex justify-center lg:justify-start">
 
               <Link
-                href="/products"
+                href="/allproducts"
                 className="group flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-violet-900/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-violet-600/30"
               >
 
