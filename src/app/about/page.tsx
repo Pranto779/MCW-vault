@@ -307,7 +307,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-600/15 to-indigo-600/10 px-6 py-14 text-center sm:px-12">
 
           <h2 className="text-3xl font-extrabold sm:text-4xl">
-            Let's Connect!
+            Let&apos;s Connect!
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-400">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+
 import {
   ShieldCheck,
   Eye,
@@ -22,16 +23,13 @@ export default function AdminLoginPage() {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-    rememberMe: false,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value, checked, type } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -45,7 +43,7 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      // এখানে তোমার Admin Authentication API connect করতে হবে।
+      // Admin authentication API will be connected here.
       toast.error("Authentication API is not connected yet.");
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -65,7 +63,10 @@ export default function AdminLoginPage() {
 
         {/* Brand */}
         <div className="mb-8 text-center">
-          <Link href="/" className="inline-block text-3xl font-black tracking-tight">
+          <Link
+            href="/"
+            className="inline-block text-3xl font-black tracking-tight"
+          >
             MCW <span className="text-violet-500">VAULT</span>
           </Link>
 
@@ -121,18 +122,9 @@ export default function AdminLoginPage() {
 
             {/* Password */}
             <div>
-              <div className="mb-2 flex items-center justify-between">
-                <label className="text-sm font-semibold text-slate-300">
-                  Password
-                </label>
-
-                <button
-                  type="button"
-                  className="text-xs font-semibold text-violet-400 transition hover:text-violet-300"
-                >
-                  Forgot Password?
-                </button>
-              </div>
+              <label className="mb-2 block text-sm font-semibold text-slate-300">
+                Password
+              </label>
 
               <div className="relative">
                 <LockKeyhole
@@ -163,20 +155,6 @@ export default function AdminLoginPage() {
                   )}
                 </button>
               </div>
-            </div>
-
-            {/* Remember Me */}
-            <div className="flex items-center">
-              <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-400">
-                <input
-                  type="checkbox"
-                  name="rememberMe"
-                  checked={formData.rememberMe}
-                  onChange={handleChange}
-                  className="h-4 w-4 rounded border-white/20 bg-[#080b16] accent-violet-600"
-                />
-                Remember me
-              </label>
             </div>
 
             {/* Submit */}
