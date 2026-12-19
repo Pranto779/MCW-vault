@@ -59,7 +59,7 @@ export default function FeaturedProducts() {
       })
       .then((data) => {
         if (!controller.signal.aborted) {
-          setProducts(Array.isArray(data) ? data.slice(0, 4) : []);
+          setProducts(Array.isArray(data) ? data.slice(0, 6) : []);
         }
       })
       .catch((error) => {
