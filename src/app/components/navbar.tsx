@@ -1,3 +1,4 @@
+```tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -65,12 +66,17 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
   const categoryRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
   const isAdmin = session?.user?.role === "admin";
+
+  const getCategoryUrl = (category: string) => {
+    return `/allproducts?category=${encodeURIComponent(category)}`;
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -96,6 +102,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setCategoryOpen(false);
+        setMobileCategoryOpen(false);
         setProfileOpen(false);
         setMobileOpen(false);
       }
@@ -125,10 +132,6 @@ function NavbarContent({ pathname }: { pathname: string }) {
     }
   };
 
-  const getCategoryUrl = (category: string) => {
-    return "/allproducts?category=" + encodeURIComponent(category);
-  };
-
   const navClass = (path: string) => {
     const active = pathname === path;
 
@@ -139,14 +142,21 @@ function NavbarContent({ pathname }: { pathname: string }) {
     }`;
   };
 
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+    setMobileCategoryOpen(false);
+  };
+
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-[var(--site-border)] bg-[var(--site-topbar)]/90 shadow-lg shadow-black/[0.03] backdrop-blur-2xl">
         <nav className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex h-[76px] items-center justify-between">
-
             {/* Logo */}
-            <Link href="/" className="group flex shrink-0 items-center gap-3">
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center gap-3"
+            >
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-xl font-black text-white shadow-lg shadow-violet-500/25 transition duration-300 group-hover:scale-105">
                 M
               </div>
@@ -164,17 +174,17 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
             {/* Desktop Navigation */}
             <div className="hidden items-center gap-1 lg:flex">
-
               <Link href="/" className={navClass("/")}>
                 <Home size={17} />
                 Home
               </Link>
 
-              {/* Categories */}
+              {/* Desktop Categories */}
               <div className="relative" ref={categoryRef}>
                 <button
+                  type="button"
                   onClick={() => {
-                    setCategoryOpen(!categoryOpen);
+                    setCategoryOpen((prev) => !prev);
                     setProfileOpen(false);
                   }}
                   className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
@@ -196,7 +206,6 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
                 {categoryOpen && (
                   <div className="absolute left-0 top-full mt-3 w-64 overflow-hidden rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface-2)] p-2 shadow-2xl shadow-black/20">
-
                     <p className="px-3 py-3 text-[10px] font-bold uppercase tracking-[2px] text-[var(--site-text-5)]">
                       Browse Categories
                     </p>
@@ -241,13 +250,10 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
             {/* Desktop Right Side */}
             <div className="hidden items-center gap-3 lg:flex">
-
-              {/* Theme Icon */}
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--site-border)] bg-[var(--site-hover)] transition hover:border-violet-500/50">
                 <ThemeSwitcher />
               </div>
 
-              {/* Telegram */}
               <a
                 href="https://t.me/mahde3k39"
                 target="_blank"
@@ -262,13 +268,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 />
               </a>
 
-              {/* Admin */}
               {!isPending &&
                 (isAdmin ? (
                   <div className="relative" ref={profileRef}>
                     <button
+                      type="button"
                       onClick={() => {
-                        setProfileOpen(!profileOpen);
+                        setProfileOpen((prev) => !prev);
                         setCategoryOpen(false);
                       }}
                       className="flex items-center gap-2 rounded-xl border border-[var(--site-border)] bg-[var(--site-hover)] px-3 py-2.5 text-[var(--site-text)] transition hover:border-violet-500/50"
@@ -293,7 +299,6 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
                     {profileOpen && (
                       <div className="absolute right-0 top-full mt-3 w-56 overflow-hidden rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface-2)] p-2 shadow-2xl">
-
                         <div className="border-b border-[var(--site-border)] px-3 py-3">
                           <p className="text-xs font-bold text-[var(--site-text)]">
                             {session?.user?.name || "Admin"}
@@ -313,6 +318,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                         </Link>
 
                         <button
+                          type="button"
                           onClick={handleLogout}
                           className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-red-500 transition hover:bg-red-500/10"
                         >
@@ -334,14 +340,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
             {/* Mobile Right Side */}
             <div className="flex items-center gap-2 lg:hidden">
-
-              {/* Theme Icon */}
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--site-border)] bg-[var(--site-hover)]">
                 <ThemeSwitcher />
               </div>
 
               <button
-                onClick={() => setMobileOpen(!mobileOpen)}
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--site-border)] bg-[var(--site-hover)] text-[var(--site-text)] transition hover:border-violet-500/50"
                 aria-label="Toggle navigation"
                 aria-expanded={mobileOpen}
@@ -354,12 +359,10 @@ function NavbarContent({ pathname }: { pathname: string }) {
           {/* Mobile Navigation */}
           {mobileOpen && (
             <div className="border-t border-[var(--site-border)] py-4 lg:hidden">
-
               <div className="space-y-1">
-
                 <Link
                   href="/"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobileMenu}
                   className={navClass("/")}
                 >
                   <Home size={18} />
@@ -369,8 +372,12 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 {/* Mobile Categories */}
                 <div>
                   <button
-                    onClick={() => setCategoryOpen(!categoryOpen)}
-                    className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold text-[var(--site-text-3)] transition hover:bg-[var(--site-hover)] hover:text-[var(--site-text)]"
+                    type="button"
+                    onClick={() =>
+                      setMobileCategoryOpen((prev) => !prev)
+                    }
+                    aria-expanded={mobileCategoryOpen}
+                    className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-[var(--site-text-3)] transition hover:bg-violet-500/10 hover:text-[var(--site-text)]"
                   >
                     <span className="flex items-center gap-3">
                       <ShoppingBag size={18} />
@@ -380,13 +387,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
                     <ChevronDown
                       size={17}
                       className={`transition-transform ${
-                        categoryOpen ? "rotate-180" : ""
+                        mobileCategoryOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
-                  {categoryOpen && (
-                    <div className="ml-5 mt-1 space-y-1 border-l-2 border-violet-500/30 pl-3">
+                  {mobileCategoryOpen && (
+                    <div className="ml-5 mt-2 space-y-1 border-l-2 border-violet-500/30 pl-3">
                       {categories.map((category) => {
                         const Icon = category.icon;
 
@@ -394,13 +401,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
                           <Link
                             key={category.value}
                             href={getCategoryUrl(category.value)}
-                            onClick={() => {
-                              setCategoryOpen(false);
-                              setMobileOpen(false);
-                            }}
-                            className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-[var(--site-text-3)] transition hover:bg-violet-500/10 hover:text-[var(--site-accent)]"
+                            onClick={closeMobileMenu}
+                            className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[var(--site-text-3)] transition hover:bg-violet-500/10 hover:text-violet-500"
                           >
-                            <Icon size={17} className={category.color} />
+                            <Icon
+                              size={17}
+                              className={category.color}
+                            />
                             {category.name}
                           </Link>
                         );
@@ -411,7 +418,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
                 <Link
                   href="/allproducts"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobileMenu}
                   className={navClass("/allproducts")}
                 >
                   <ShoppingBag size={18} />
@@ -420,7 +427,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
                 <Link
                   href="/about"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobileMenu}
                   className={navClass("/about")}
                 >
                   <Info size={18} />
@@ -461,7 +468,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
 
                     <Link
                       href="/admin/dashboard"
-                      onClick={() => setMobileOpen(false)}
+                      onClick={closeMobileMenu}
                       className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[var(--site-text-3)] transition hover:bg-[var(--site-hover)]"
                     >
                       <LayoutDashboard size={18} />
@@ -469,6 +476,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                     </Link>
 
                     <button
+                      type="button"
                       onClick={handleLogout}
                       className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-red-500 transition hover:bg-red-500/10"
                     >
@@ -479,7 +487,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 ) : (
                   <Link
                     href="/admin/login"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={closeMobileMenu}
                     className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-[var(--site-border)] px-4 py-3 text-sm font-bold text-[var(--site-text)] transition hover:border-violet-500"
                   >
                     <User size={17} />
