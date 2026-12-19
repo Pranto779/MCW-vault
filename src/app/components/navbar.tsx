@@ -248,7 +248,7 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/products"
+            href="/allproducts"
             className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
           >
             All Products
@@ -503,7 +503,7 @@ export default function Navbar() {
             <div className="my-3 h-px bg-white/10" />
 
             <Link
-              href="/products"
+              href="/allproducts"
               onClick={closeMobileMenu}
               className="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 hover:bg-white/5"
             >
