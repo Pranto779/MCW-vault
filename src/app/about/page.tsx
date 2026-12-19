@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const slides = [
   {
@@ -319,6 +320,7 @@ export default function AboutPage() {
             href="https://t.me/mahde3k39"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => toast.success("Opening Telegram...")}
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-violet-500"
           >
             Contact Support ↗

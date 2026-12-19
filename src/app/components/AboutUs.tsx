@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { toast } from "sonner";
 import {
   ShieldCheck,
   ShoppingBag,
@@ -228,6 +229,7 @@ export default function AboutUs() {
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => toast.success("Opening Telegram...")}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#229ED9] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#168ac0]"
               >
                 <Send size={18} />

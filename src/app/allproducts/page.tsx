@@ -220,12 +220,7 @@ export default function AllProductsPage() {
       return;
     }
 
-    const message =
-      "Hello! I am interested in buying this product.\n\n" +
-      "Product: " + product.name + "\n" +
-      "Category: " + product.category + "\n" +
-      "Price: $" + product.price + "\n\n" +
-      "Please provide more details.";
+    const message = `Hello, I am interested in buy ${product.category}`;
 
     const telegramUrl =
       "https://t.me/" +
@@ -233,6 +228,7 @@ export default function AllProductsPage() {
       "?text=" +
       encodeURIComponent(message);
 
+    toast.success("Opening Telegram...");
     window.open(telegramUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -545,6 +541,7 @@ export default function AllProductsPage() {
             href={`https://t.me/${TELEGRAM_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => toast.success("Opening Telegram...")}
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
           >
             Contact on Telegram

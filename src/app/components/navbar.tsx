@@ -256,6 +256,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 href="https://t.me/mahde3k39"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => toast.success("Opening Telegram...")}
                 className="group flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:shadow-violet-600/30"
               >
                 <Send size={16} />
@@ -438,6 +439,10 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 href="https://t.me/mahde3k39"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  closeMobileMenu();
+                  toast.success("Opening Telegram...");
+                }}
                 className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/20"
               >
                 <Send size={17} />

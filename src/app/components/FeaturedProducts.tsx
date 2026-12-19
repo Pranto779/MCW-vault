@@ -99,15 +99,23 @@ export default function FeaturedProducts() {
 
   // Telegram Link
   const getTelegramLink = (product: Product) => {
-    const message = `Hello, I am interested in buying this product.
-
-Product: ${product.name}
-Category: ${product.category}
-Price: $${product.price}
-
-Please provide more details.`;
+    const message = `Hello, I am interested in buy ${product.category}`;
 
     return `${TELEGRAM_URL}?text=${encodeURIComponent(message)}`;
+  };
+
+  // Buy Product
+  const handleBuy = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    product: Product
+  ) => {
+    if (getStock(product.stock) <= 0) {
+      event.preventDefault();
+      toast.error("This product is out of stock");
+      return;
+    }
+
+    toast.success("Opening Telegram...");
   };
 
   return (
@@ -288,6 +296,7 @@ Please provide more details.`;
                       }
                       target={isAvailable ? "_blank" : undefined}
                       rel={isAvailable ? "noopener noreferrer" : undefined}
+                      onClick={(event) => handleBuy(event, product)}
                       aria-disabled={!isAvailable}
                       className={`flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${
                         isAvailable
