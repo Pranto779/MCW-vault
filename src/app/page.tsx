@@ -1,8 +1,8 @@
 import React from 'react';
 import Hero from './components/hero';
-import Footer from './components/footer';
 import FeaturedProducts from './components/FeaturedProducts';
 import AboutUs from './components/AboutUs';
+import FloatingContact from './components/FloatingContact';
 
 const Home = () => {
   return (
@@ -10,6 +10,7 @@ const Home = () => {
       <Hero/>
       <FeaturedProducts/>
       <AboutUs/>
+      <FloatingContact/>
     </div>
   );
 };

@@ -28,7 +28,7 @@ const navItems = [
   },
   {
     title: "All Products",
-    href: "/admin/dashboard",
+    href: "/admin/dashboard/products",
     icon: Package,
   },
   {
@@ -55,6 +55,7 @@ export default function AdminShell({
 
   // Close the mobile sidebar whenever the route changes.
   const [previousPathname, setPreviousPathname] = useState(pathname);
+
   if (previousPathname !== pathname) {
     setPreviousPathname(pathname);
     setSidebarOpen(false);
@@ -251,7 +252,9 @@ export default function AdminShell({
               <div className="flex items-center gap-2 text-xs text-[var(--admin-text-4)]">
                 Dashboard
                 <ChevronRight size={13} className="shrink-0" />
-                <span className="truncate text-[var(--admin-accent)]">{title}</span>
+                <span className="truncate text-[var(--admin-accent)]">
+                  {title}
+                </span>
               </div>
 
               <h1 className="mt-1 truncate text-lg font-bold text-[var(--admin-text)]">

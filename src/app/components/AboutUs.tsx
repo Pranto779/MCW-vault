@@ -12,10 +12,11 @@ import {
   CheckCircle2,
   Sparkles,
   PackageCheck,
+  MessageCircle,
 } from "lucide-react";
 
 const TELEGRAM_URL = "https://t.me/mahde3k39";
-const WHATSAPP_NUMBER = "8801XXXXXXXXX";
+const WHATSAPP_NUMBER = "8801349679254";
 
 const features = [
   {
@@ -56,7 +57,6 @@ export default function AboutUs() {
       <div className="pointer-events-none absolute -right-40 bottom-10 h-80 w-80 rounded-full bg-indigo-600/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* About Heading */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-2 text-sm font-medium text-[var(--site-accent)]">
@@ -81,7 +81,6 @@ export default function AboutUs() {
 
         {/* Main About Card */}
         <div className="grid items-center gap-10 rounded-3xl border border-[var(--site-border)] bg-[var(--site-surface)] p-6 shadow-2xl shadow-violet-950/10 md:grid-cols-2 md:p-10 lg:gap-16">
-
           {/* Left Content */}
           <div>
             <div className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--site-accent)]">
@@ -140,7 +139,6 @@ export default function AboutUs() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-
                 {/* Retail Purchase */}
                 <div className="group rounded-2xl border border-violet-500/20 bg-violet-500/[0.06] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50">
                   <div className="mb-3 flex items-center gap-2 text-[var(--site-accent)]">
@@ -148,9 +146,7 @@ export default function AboutUs() {
                       <ShoppingBag size={20} />
                     </div>
 
-                    <h4 className="font-bold">
-                      Retail Purchase
-                    </h4>
+                    <h4 className="font-bold">Retail Purchase</h4>
                   </div>
 
                   <p className="text-xs leading-6 text-[var(--site-text-4)] sm:text-sm">
@@ -173,9 +169,7 @@ export default function AboutUs() {
                       <PackageCheck size={20} />
                     </div>
 
-                    <h4 className="font-bold">
-                      Bulk Purchase
-                    </h4>
+                    <h4 className="font-bold">Bulk Purchase</h4>
                   </div>
 
                   <p className="text-xs leading-6 text-[var(--site-text-4)] sm:text-sm">
@@ -190,7 +184,6 @@ export default function AboutUs() {
                     </span>
                   </div>
                 </div>
-
               </div>
             </div>
 
@@ -246,7 +239,6 @@ export default function AboutUs() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Features */}
@@ -312,20 +304,32 @@ export default function AboutUs() {
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
+              {/* Telegram Button */}
               <a
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => toast.success("Opening Telegram...")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#229ED9] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#168ac0]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#229ED9] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#168ac0]"
               >
                 <Send size={18} />
                 Telegram
               </a>
+
+              {/* WhatsApp Button */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => toast.success("Opening WhatsApp...")}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#1ebe5d]"
+              >
+                <MessageCircle size={18} />
+                WhatsApp
+              </a>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

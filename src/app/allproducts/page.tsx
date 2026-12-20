@@ -26,6 +26,7 @@ interface Product {
 }
 
 const TELEGRAM_USERNAME = "mahde3k39";
+const WHATSAPP_NUMBER = "8801349679254";
 
 // URL Category Subscription
 const subscribeToCategory = (callback: () => void) => {
@@ -212,7 +213,10 @@ export default function AllProductsPage() {
   }, [products, searchTerm, selectedCategory]);
 
   // Telegram Order
-  const handleBuy = (product: Product) => {
+  const handleBuy = (
+    product: Product,
+    platform: "Telegram" | "WhatsApp"
+  ) => {
     const stockInfo = getStockInfo(product.stock);
 
     if (!stockInfo.available) {
@@ -220,16 +224,25 @@ export default function AllProductsPage() {
       return;
     }
 
-    const message = `Hello, I am interested in buy ${product.category}`;
+const message = `Hello, I am interested in buy ${product.name}`;
 
-    const telegramUrl =
-      "https://t.me/" +
-      TELEGRAM_USERNAME +
-      "?text=" +
-      encodeURIComponent(message);
+    if (platform === "Telegram") {
+      const telegramUrl =
+        "https://t.me/" +
+        TELEGRAM_USERNAME +
+        "?text=" +
+        encodeURIComponent(message);
 
-    toast.success("Opening Telegram...");
-    window.open(telegramUrl, "_blank", "noopener,noreferrer");
+      toast.success("Opening Telegram...");
+      window.open(telegramUrl, "_blank", "noopener,noreferrer");
+    } else {
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        message
+      )}`;
+
+      toast.success("Opening WhatsApp...");
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
   };
 
   // Clear Filters
@@ -257,7 +270,7 @@ export default function AllProductsPage() {
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[var(--site-text-4)]">
             Explore our premium digital products. Choose your product
-            and order directly through Telegram.
+            and order directly through Telegram or WhatsApp.
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-5 text-xs text-[var(--site-text-4)]">
@@ -268,7 +281,7 @@ export default function AllProductsPage() {
 
             <div className="flex items-center gap-2">
               <MessageCircle size={15} className="text-[var(--site-sky)]" />
-              Telegram Support
+              Telegram & WhatsApp Support
             </div>
 
             <div className="flex items-center gap-2">
@@ -401,7 +414,10 @@ export default function AllProductsPage() {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
-                        <Package size={48} className="text-[var(--site-placeholder)]" />
+                        <Package
+                          size={48}
+                          className="text-[var(--site-placeholder)]"
+                        />
                       </div>
                     )}
 
@@ -429,11 +445,12 @@ export default function AllProductsPage() {
 
                   {/* Card Details */}
                   <div className="p-3.5">
-                    <h3 className="line-clamp-1 text-sm font-bold text-[var(--site-text)]">
+                    <h3 className="text-sm font-bold text-[var(--site-text)]">
                       {product.name}
                     </h3>
 
-                    <p className="mt-1 line-clamp-2 min-h-8 text-xs leading-4 text-[var(--site-text-4)]">
+                    {/* Full Description */}
+                    <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-6 text-[var(--site-text-4)]">
                       {product.description || "Premium digital product."}
                     </p>
 
@@ -471,21 +488,40 @@ export default function AllProductsPage() {
                       </span>
                     </div>
 
-                    {/* Buy Button */}
-                    <button
-                      type="button"
-                      onClick={() => handleBuy(product)}
-                      disabled={!stockInfo.available}
-                      className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400"
-                    >
-                      <MessageCircle size={15} />
+                    {/* Buy Buttons */}
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleBuy(product, "Telegram")}
+                        disabled={!stockInfo.available}
+                        className="flex items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400"
+                      >
+                        <MessageCircle size={14} />
 
-                      {stockInfo.available
-                        ? "Buy with Telegram"
-                        : "Out of Stock"}
+                        Telegram
 
-                      {stockInfo.available && <ArrowRight size={13} />}
-                    </button>
+                        {stockInfo.available && <ArrowRight size={12} />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleBuy(product, "WhatsApp")}
+                        disabled={!stockInfo.available}
+                        className="flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-green-500 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400"
+                      >
+                        <MessageCircle size={14} />
+
+                        WhatsApp
+
+                        {stockInfo.available && <ArrowRight size={12} />}
+                      </button>
+                    </div>
+
+                    {!stockInfo.available && (
+                      <p className="mt-2 text-center text-[11px] font-medium text-[var(--site-danger)]">
+                        Currently unavailable
+                      </p>
+                    )}
                   </div>
                 </div>
               );
@@ -526,27 +562,45 @@ export default function AllProductsPage() {
       {/* Contact CTA */}
       <section className="mx-auto max-w-7xl px-5 pb-12">
         <div className="relative overflow-hidden rounded-2xl border border-violet-500/20 bg-gradient-to-r from-[var(--site-cta-from)] to-[var(--site-cta-to)] p-7 text-center sm:p-9">
-          <MessageCircle size={32} className="mx-auto text-[var(--site-accent)]" />
+          <MessageCircle
+            size={32}
+            className="mx-auto text-[var(--site-accent)]"
+          />
 
           <h2 className="mt-3 text-xl font-bold">
             Need Help With Your Order?
           </h2>
 
           <p className="mx-auto mt-2 max-w-xl text-xs leading-6 text-[var(--site-text-4)]">
-            Contact us through Telegram for product information,
+            Contact us through Telegram or WhatsApp for product information,
             purchasing assistance and support.
           </p>
 
-          <Link
-            href={`https://t.me/${TELEGRAM_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => toast.success("Opening Telegram...")}
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
-          >
-            Contact on Telegram
-            <ArrowRight size={15} />
-          </Link>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Link
+              href={`https://t.me/${TELEGRAM_USERNAME}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => toast.success("Opening Telegram...")}
+              className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+            >
+              <MessageCircle size={15} />
+              Contact on Telegram
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => toast.success("Opening WhatsApp...")}
+              className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-green-500"
+            >
+              <MessageCircle size={15} />
+              Contact on WhatsApp
+              <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </section>
     </main>

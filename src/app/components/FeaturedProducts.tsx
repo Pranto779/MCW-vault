@@ -10,12 +10,14 @@ import {
   ShoppingBag,
   Loader2,
   Package,
+  MessageCircle,
 } from "lucide-react";
 
 import Link from "next/link";
 import { toast } from "sonner";
 
 const TELEGRAM_URL = "https://t.me/mahde3k39";
+const WHATSAPP_NUMBER = "8801349679254";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 interface Product {
@@ -99,15 +101,25 @@ export default function FeaturedProducts() {
 
   // Telegram Link
   const getTelegramLink = (product: Product) => {
-    const message = `Hello, I am interested in buy ${product.category}`;
+    const message = `Hello, I am interested in buy ${product.name}`;
 
     return `${TELEGRAM_URL}?text=${encodeURIComponent(message)}`;
+  };
+
+  // WhatsApp Link
+  const getWhatsAppLink = (product: Product) => {
+   const message = `Hello, I am interested in buy ${product.name}`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
   };
 
   // Buy Product
   const handleBuy = (
     event: React.MouseEvent<HTMLAnchorElement>,
-    product: Product
+    product: Product,
+    platform: "Telegram" | "WhatsApp"
   ) => {
     if (getStock(product.stock) <= 0) {
       event.preventDefault();
@@ -115,7 +127,7 @@ export default function FeaturedProducts() {
       return;
     }
 
-    toast.success("Opening Telegram...");
+    toast.success(`Opening ${platform}...`);
   };
 
   return (
@@ -131,7 +143,8 @@ export default function FeaturedProducts() {
             </div>
 
             <h2 className="text-3xl font-bold sm:text-4xl">
-              Featured <span className="text-[var(--site-accent)]">Products</span>
+              Featured{" "}
+              <span className="text-[var(--site-accent)]">Products</span>
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-7 text-[var(--site-text-4)] sm:text-base">
@@ -157,6 +170,7 @@ export default function FeaturedProducts() {
                 className="animate-spin text-[var(--site-accent)]"
                 size={35}
               />
+
               <p className="text-sm text-[var(--site-text-4)]">
                 Loading featured products...
               </p>
@@ -165,7 +179,10 @@ export default function FeaturedProducts() {
         ) : products.length === 0 ? (
           /* Empty State */
           <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-[var(--site-border)] bg-[var(--site-surface)] px-5 text-center">
-            <ShoppingBag size={45} className="mb-4 text-[var(--site-text-5)]" />
+            <ShoppingBag
+              size={45}
+              className="mb-4 text-[var(--site-text-5)]"
+            />
 
             <h3 className="text-xl font-bold text-[var(--site-text)]">
               No Products Available
@@ -225,12 +242,12 @@ export default function FeaturedProducts() {
                   <div className="p-3.5">
 
                     {/* Name */}
-                    <h3 className="mb-1.5 line-clamp-1 text-base font-bold text-[var(--site-text)] transition group-hover:text-[var(--site-accent)]">
+                    <h3 className="mb-1.5 text-base font-bold text-[var(--site-text)] transition group-hover:text-[var(--site-accent)]">
                       {product.name}
                     </h3>
 
-                    {/* Description */}
-                    <p className="mb-3 line-clamp-2 min-h-10 text-xs leading-5 text-[var(--site-text-4)]">
+                    {/* Full Description */}
+                    <p className="mb-3 whitespace-pre-wrap break-words text-xs leading-6 text-[var(--site-text-4)]">
                       {product.description || "No description available."}
                     </p>
 
@@ -240,6 +257,7 @@ export default function FeaturedProducts() {
                         <p className="mb-1 text-[11px] text-[var(--site-text-5)]">
                           Price
                         </p>
+
                         <p className="text-lg font-black text-[var(--site-accent)]">
                           ${product.price}
                         </p>
@@ -257,6 +275,7 @@ export default function FeaturedProducts() {
                                 size={14}
                                 className="text-[var(--site-success)]"
                               />
+
                               <span className="text-sm font-semibold text-[var(--site-success)]">
                                 {stock === Infinity ? "Available" : stock}
                               </span>
@@ -267,6 +286,7 @@ export default function FeaturedProducts() {
                                 size={14}
                                 className="text-[var(--site-danger)]"
                               />
+
                               <span className="text-sm font-semibold text-[var(--site-danger)]">
                                 0 Available
                               </span>
@@ -287,26 +307,56 @@ export default function FeaturedProducts() {
                       </span>
                     </div>
 
-                    {/* Telegram Buy */}
-                    <a
-                      href={
-                        isAvailable
-                          ? getTelegramLink(product)
-                          : undefined
-                      }
-                      target={isAvailable ? "_blank" : undefined}
-                      rel={isAvailable ? "noopener noreferrer" : undefined}
-                      onClick={(event) => handleBuy(event, product)}
-                      aria-disabled={!isAvailable}
-                      className={`flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${
-                        isAvailable
-                          ? "bg-[#229ED9] text-white hover:bg-[#168ac0] hover:shadow-lg hover:shadow-sky-500/20"
-                          : "cursor-not-allowed bg-gray-700 text-[var(--site-text-4)]"
-                      }`}
-                    >
-                      <Send size={16} />
-                      {isAvailable ? "Buy with Telegram" : "Unavailable"}
-                    </a>
+                    {/* Buy Buttons */}
+                    <div className="grid grid-cols-2 gap-2">
+
+                      {/* Telegram Buy */}
+                      <a
+                        href={
+                          isAvailable
+                            ? getTelegramLink(product)
+                            : undefined
+                        }
+                        target={isAvailable ? "_blank" : undefined}
+                        rel={isAvailable ? "noopener noreferrer" : undefined}
+                        onClick={(event) =>
+                          handleBuy(event, product, "Telegram")
+                        }
+                        aria-disabled={!isAvailable}
+                        className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-3 text-xs font-bold transition sm:text-sm ${
+                          isAvailable
+                            ? "bg-[#229ED9] text-white hover:bg-[#168ac0] hover:shadow-lg hover:shadow-sky-500/20"
+                            : "cursor-not-allowed bg-gray-700 text-[var(--site-text-4)]"
+                        }`}
+                      >
+                        <Send size={15} />
+                        Telegram
+                      </a>
+
+                      {/* WhatsApp Buy */}
+                      <a
+                        href={
+                          isAvailable
+                            ? getWhatsAppLink(product)
+                            : undefined
+                        }
+                        target={isAvailable ? "_blank" : undefined}
+                        rel={isAvailable ? "noopener noreferrer" : undefined}
+                        onClick={(event) =>
+                          handleBuy(event, product, "WhatsApp")
+                        }
+                        aria-disabled={!isAvailable}
+                        className={`flex items-center justify-center gap-1.5 rounded-lg px-2 py-3 text-xs font-bold transition sm:text-sm ${
+                          isAvailable
+                            ? "bg-[#25D366] text-white hover:bg-[#1da851] hover:shadow-lg hover:shadow-green-500/20"
+                            : "cursor-not-allowed bg-gray-700 text-[var(--site-text-4)]"
+                        }`}
+                      >
+                        <MessageCircle size={15} />
+                        WhatsApp
+                      </a>
+
+                    </div>
                   </div>
                 </div>
               );

@@ -334,7 +334,8 @@ export default function ProductsClient({
                       {product.name}
                     </h3>
 
-                    <p className="mt-2 line-clamp-2 text-xs text-[var(--admin-text-3)]">
+                    {/* Full Description - No Text Truncation */}
+                    <p className="mt-2 whitespace-pre-wrap break-words text-xs leading-6 text-[var(--admin-text-3)]">
                       {product.description || "No description available."}
                     </p>
 
